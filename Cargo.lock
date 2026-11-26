@@ -5902,7 +5902,7 @@ dependencies = [
 [[package]]
 name = "uf-notifications-core"
 version = "0.3.0"
-source = "git+https://github.com/deathbreakfast/uf-notifications?branch=main#382e1c998e45aef67a9030b8ee5e8fc37d1dd770"
+source = "git+https://github.com/unified-field-dev/uf-notifications?branch=main#b46f8035e53bc31467014b36e0ecd4896afc0862"
 dependencies = [
  "async-trait",
  "chrono",
