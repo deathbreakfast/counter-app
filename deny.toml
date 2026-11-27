@@ -8,6 +8,9 @@ ignore = [
     { id = "RUSTSEC-2024-0436", reason = "paste unmaintained; transitive via leptos (either_of)" },
     { id = "RUSTSEC-2026-0173", reason = "proc-macro-error2 unmaintained; transitive via leptos_macro" },
     { id = "RUSTSEC-2023-0071", reason = "rsa Marvin timing sidechannel; transitive via sqlx-mysql; no fixed version upstream" },
+    { id = "RUSTSEC-2026-0459", reason = "libsqlite3-sys via sqlx; no fixed release in the sqlx line yet (security:RUSTSEC-2026-0459)" },
+    { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained, no fixed release; temporary until the stack moves off chrono (security:RUSTSEC-2026-0543)" },
+    { id = "RUSTSEC-2026-0555", reason = "chrono-tz unmaintained, no fixed release; temporary until the stack moves off chrono (security:RUSTSEC-2026-0543)" },
 ]
 
 [licenses]

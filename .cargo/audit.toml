@@ -1,4 +1,6 @@
 [advisories]
 # RUSTSEC-2023-0071: rsa Marvin Attack timing sidechannel, transitive via
 # sqlx-mysql. No fixed version upstream; drop this once rsa ships one.
-ignore = ["RUSTSEC-2023-0071"]
+# RUSTSEC-2026-0459: libsqlite3-sys via sqlx, no fixed release in the sqlx line yet.
+# RUSTSEC-2026-0543 / -0555: chrono and chrono-tz unmaintained, no fixed release.
+ignore = ["RUSTSEC-2023-0071", "RUSTSEC-2026-0459", "RUSTSEC-2026-0543", "RUSTSEC-2026-0555"]
