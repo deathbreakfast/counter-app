@@ -12,6 +12,21 @@ use valence::{extract_id_from_record, RecordId, Valence};
 
 use crate::generated::UserCounter;
 
+/// Notification `kind` for a leaderboard rank change.
+pub const LEADERBOARD_KIND: &str = "counter.leaderboard";
+
+uf_notifications_core::inventory::submit! {
+    uf_notifications_core::NotificationKind {
+        id: LEADERBOARD_KIND,
+        app: "counter",
+        label: "Leaderboard changed",
+        description: "Your place on the high scores leaderboard changes.",
+        defaults: uf_notifications_core::Channels { in_app: true, email: false, text: false },
+        asks_action: false,
+        urgent: false,
+    }
+}
+
 /// Boson background task: compute leaderboard position changes and notify users.
 ///
 /// Enqueued from [`crate::side_effects::LeaderboardNotifier`] with the mutating
@@ -179,7 +194,7 @@ async fn notify_rank_change(valence: &valence::Valence, uid: &str, message: Stri
     if let Err(e) = uf_notifications_core::send_notification(
         uf_notifications_core::SendNotification {
             user_id: user_record,
-            kind: "leaderboard".into(),
+            kind: LEADERBOARD_KIND.into(),
             title: "Leaderboard Update".into(),
             message,
             url: Some(crate::paths::HIGH_SCORES.into()),

@@ -15,6 +15,7 @@ use chrono::Utc;
 use common::{mem_router, system_valence, valence_for};
 use counter_app_worker::generated::{Counter, UserCounter};
 use counter_app_worker::scripts::bot_roster::{bot_reset_score, BOT_ROSTER};
+use counter_app_worker::scripts::check_leaderboard_changes::LEADERBOARD_KIND;
 use counter_app_worker::{
     bot_score_bumper_with_valence, check_leaderboard_changes_with_valence,
     daily_highscores_reset_with_valence, ensure_bot_users_seed, get_user,
@@ -102,7 +103,7 @@ async fn seed_real_user_with_email(
 async fn leaderboard_notifications_for(valence: &Valence, user_id: &str) -> Vec<Notification> {
     Notification::query(valence, valence::use_!(r"**Test:** Fixture **Notification** list for `tests` so the suite can arrange and assert persistence behavior. CI and developers running the suite only."))
         .where_user(RecordPredicate::Equals(RecordId::new("user", user_id)))
-        .where_kind(StringPredicate::Equals("leaderboard".into()))
+        .where_kind(StringPredicate::Equals(LEADERBOARD_KIND.into()))
         .await
         .expect("notification query")
 }
@@ -285,7 +286,7 @@ async fn check_leaderboard_changes_with_valence_notify_happy() {
         msg.contains("entered") || msg.contains("top 10") || msg.contains('#'),
         "expected enter/rank message, got {msg}"
     );
-    assert_eq!(after[0].kind(), "leaderboard");
+    assert_eq!(after[0].kind(), LEADERBOARD_KIND);
 }
 
 #[tokio::test]
@@ -310,4 +311,12 @@ async fn check_leaderboard_changes_skip_noop_sad() {
         "old_value==new_value must not create notifications, got {}",
         notes.len()
     );
+}
+
+#[test]
+fn leaderboard_kind_is_registered_happy() {
+    let kind = uf_notifications_core::kinds::kind(LEADERBOARD_KIND).expect("registered");
+    assert_eq!(kind.app, "counter");
+    assert_eq!(kind.defaults.email, kind.asks_action);
+    assert!(!kind.defaults.text);
 }
