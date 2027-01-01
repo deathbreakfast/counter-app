@@ -14,7 +14,14 @@ test.describe("pw-counter-auth-admin", () => {
     await seedAuth(page, "owner");
     await page.goto("/counter", { waitUntil: "domcontentloaded" });
     await waitForHydrated(page);
-    await page.getByRole("button", { name: "Expand navigation" }).click();
+    // The shell rail may start expanded or collapsed; open it only when collapsed.
+    await expect(
+      page.getByRole("button", { name: /^(Expand|Collapse) navigation$/ }),
+    ).toBeVisible();
+    const expandNav = page.getByRole("button", { name: "Expand navigation" });
+    if (await expandNav.isVisible()) {
+      await expandNav.click();
+    }
     await page.getByTestId("nav-counter-admin").click();
     await expect(page.getByTestId("counter-admin-container")).toBeVisible({
       timeout: 120_000,
