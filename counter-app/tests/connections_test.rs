@@ -100,7 +100,11 @@ async fn get_from_user_id_returns_seeded_row() {
     .await
     .expect("create");
 
-    let found = UserCounter::get_from_user_id("alice", &v)
+    let found = UserCounter::get_from_user_id(
+        "alice",
+        &v,
+        valence::use_!(r#"**Test:** Fixture **User Counter** lookup by user for `tests` so the suite can assert the stored row. CI and developers running the suite only."#),
+    )
         .await
         .expect("get_from_user_id");
     assert_eq!(found.len(), 1);

@@ -8,7 +8,7 @@ mod server;
 mod table;
 mod types;
 
-pub use server::{get_high_scores, get_high_scores_page};
+pub use server::{get_high_scores, get_high_scores_page, GetHighScoresPage};
 pub use table::HighScoresTable;
 pub use types::{
     clamp_high_scores_page, HighScoreEntry, HighScoresResponse, HIGH_SCORES_PAGE_SIZE,
