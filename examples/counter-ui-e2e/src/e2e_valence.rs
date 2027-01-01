@@ -226,6 +226,9 @@ fn counter_admin_manifest() -> PermissionManifestInput {
 async fn ensure_counter_admin_group(system: &Valence) {
     let now = Utc::now();
     let group = gauge::generated::PermissionGroup::new(
+        None,
+        None,
+        None,
         COUNTER_ADMIN_GROUP_NAME.to_string(),
         Some("Operators who may set the global counter and use /counter/admin".to_string()),
         now,
@@ -305,6 +308,9 @@ pub async fn refresh_owner_counter_admin_membership() -> anyhow::Result<()> {
 
 async fn seed_super_user_with_member(system: &Valence, member_user_id: &str) {
     let super_group = gauge::generated::PermissionGroup::new(
+        None,
+        None,
+        None,
         SUPER_USER_GROUP_NAME.to_string(),
         Some("super users".to_string()),
         Utc::now(),
