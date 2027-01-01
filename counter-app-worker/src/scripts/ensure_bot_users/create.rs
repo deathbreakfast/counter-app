@@ -176,6 +176,12 @@ async fn create_membership_and_profile(
         now,
         now,
         None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
     )
     .map_err(|e| anyhow::anyhow!("Failed to build UserProfile for {}: {e}", bot.email))?;
 

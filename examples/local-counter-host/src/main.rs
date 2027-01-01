@@ -83,6 +83,8 @@ async fn inject_demo_session(mut req: Request<Body>, next: Next) -> Response {
 fn prepare_env() {
     valence::deletion::register_noop_deletion_dispatcher_for_tests();
     valence::clear_for_test();
+    // Queued deletes record a run; without the host platform crate, register its schema.
+    valence::deletion::register_deletion_run_schema_for_tests();
     if std::env::var_os("VALENCE_OWNERSHIP_UNIFIED_FETCH").is_none() {
         // SAFETY: example process; OnceLock reads this before first ownership get.
         unsafe {
